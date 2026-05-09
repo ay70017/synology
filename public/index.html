@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synology NAS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="login-screen" class="screen">
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="logo-icon">⬡</div>
+        <h1>Synology NAS</h1>
+        <p>เข้าสู่ระบบเพื่อจัดการไฟล์</p>
+      </div>
+      <form id="login-form">
+        <div class="field">
+          <label>ชื่อผู้ใช้</label>
+          <input id="inp-account" type="text" placeholder="admin" required autocomplete="username"/>
+        </div>
+        <div class="field">
+          <label>รหัสผ่าน</label>
+          <input id="inp-password" type="password" placeholder="••••••••" required autocomplete="current-password"/>
+        </div>
+        <div id="login-error" class="alert alert-error hidden"></div>
+        <button type="submit" id="login-btn" class="btn btn-primary w-full">
+          <span class="btn-label">เข้าสู่ระบบ</span>
+          <span class="spinner hidden"></span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="app-screen" class="screen hidden">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="brand-icon">⬡</span>
+        <span class="brand-name">Synology NAS</span>
+      </div>
+      <div class="topbar-actions">
+        <span id="lbl-user" class="lbl-user"></span>
+        <button id="btn-logout" class="btn btn-ghost btn-sm">ออกจากระบบ</button>
+      </div>
+    </header>
+
+    <div class="layout">
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <span>โฟลเดอร์</span>
+          <button id="btn-refresh" class="icon-btn" title="รีเฟรช">↻</button>
+        </div>
+        <div id="sidebar-status" class="status-row hidden"></div>
+        <ul id="folder-list" class="folder-list"></ul>
+      </aside>
+
+      <!-- Main -->
+      <main class="main">
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+          <span id="breadcrumb" class="breadcrumb">เลือกโฟลเดอร์</span>
+          <div class="toolbar-right">
+            <!-- Upload button -->
+            <label id="upload-btn" class="btn btn-primary btn-sm upload-label">
+              ⬆ อัปโหลด
+              <input id="file-input" type="file" multiple hidden />
+            </label>
+          </div>
+        </div>
+
+        <!-- Upload progress -->
+        <div id="upload-area" class="upload-area hidden">
+          <div id="upload-list" class="upload-list"></div>
+        </div>
+
+        <!-- File list -->
+        <div id="file-status" class="status-row hidden"></div>
+        <div id="file-empty" class="empty-state">เลือกโฟลเดอร์จากแถบซ้าย</div>
+
+        <div id="file-panel" class="file-panel hidden">
+          <table class="file-table">
+            <thead>
+              <tr>
+                <th>ชื่อ</th>
+                <th>ประเภท</th>
+                <th>ขนาด</th>
+                <th>แก้ไขล่าสุด</th>
+              </tr>
+            </thead>
+            <tbody id="file-tbody"></tbody>
+          </table>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

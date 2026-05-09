@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: synology-nas-app
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NAS_URL
+        sync: false        # กรอกใน Render Dashboard
+      - key: SESSION_SECRET
+        generateValue: true  # Render สร้างให้อัตโนมัติ
